@@ -17,7 +17,8 @@
 #ifndef UdjatSL
 #define UdjatSL
 
-#include <cassert.h>
+#include <cassert>
+#include <heapapi.h>
 
 #define REQ(expr) assert(expr)
 
@@ -36,6 +37,13 @@ namespace udjat {
   using ucode16 = wchar_t;
   using ucode32 = unsigned int;
   using address = void*;
+}
+
+/*
+* Memory Operations
+*/
+namespace udjat {
+  HANDLE query_process_heap() { static HANDLE R = GetProcessHeap(); return R; }
 }
 
 #endif
