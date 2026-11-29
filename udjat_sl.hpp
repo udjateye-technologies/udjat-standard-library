@@ -17,6 +17,10 @@
 #ifndef UdjatSL
 #define UdjatSL
 
+#include <cassert.h>
+
+#define REQ(expr) assert(expr)
+
 namespace udjat {
   using int8 = char;
   using int16 = short;
